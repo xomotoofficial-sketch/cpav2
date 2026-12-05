@@ -1219,7 +1219,7 @@ window.SITE_PAGES = {
   if (hero) {
     var q = function (n) { return hero.querySelector("[data-hero-" + n + "]"); };
     var dim = q("dim"), glow = q("glow"), top = q("top"), bottom = q("bottom"), hint = q("hint");
-    var logo = q("logo"), logoFinal = q("logo-final");
+    var logo = q("logo"), logoFinal = q("logo-final"), bg = q("video");
     var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     var reduced = mq.matches;
     var raf = 0;
@@ -1248,6 +1248,10 @@ window.SITE_PAGES = {
       logo.style.transform = "translateY(" + logoY + "px) scale(" + logoScale + ")";
       logo.style.filter = "blur(" + logoBlur + "px) drop-shadow(0 12px 32px rgba(0,0,0,0.55))";
       logoFinal.style.opacity = String(finalLogoOpacity);
+      // blur the office photo as the logo appears (slight zoom hides the soft blurred edges)
+      var bgBlur = lerp(0, 6, clamp((reveal - 0.1) / 0.6));
+      bg.style.filter = "blur(" + bgBlur.toFixed(2) + "px)";
+      bg.style.transform = "scale(" + (1 + bgBlur / 100).toFixed(3) + ")";
       top.style.opacity = String(clamp(1 - reveal / 0.35));
       bottom.style.opacity = String(clamp((reveal - 0.7) / 0.3));
       hint.style.opacity = String(1 - clamp(p / 0.3));
